@@ -1,11 +1,5 @@
 import Countdown from "./Countdown";
-import {
-  evento,
-  whatsappLink,
-  mapsLink,
-  mapsEmbed,
-  galeria,
-} from "./data";
+import { evento, mapsLink, mapsEmbed, galeria } from "./data";
 
 function Sprig() {
   return (
@@ -146,42 +140,6 @@ export default function Page() {
         <p className="gallery-note">
           Las fotos son de ejemplo y se reemplazarán por las de Helena ✨
         </p>
-      </section>
-
-      {/* ───────── CONFIRMACIÓN / PAGO ───────── */}
-      <section className="section rsvp">
-        <SectionTitle eyebrow="Confirmá tu lugar">Reservá tu tarjeta</SectionTitle>
-        <p className="rsvp-intro">
-          Para asegurar tu lugar te pedimos abonar la tarjeta por
-          transferencia.
-        </p>
-
-        <div className="price">
-          <span className="price-amount">{evento.entrada.valor}</span>
-          <span className="price-per">{evento.entrada.porPersona}</span>
-        </div>
-        <p className="kids-note">{evento.entrada.notaNinos}</p>
-
-        <div className="alias-box">
-          <span className="alias-label">Alias para transferir</span>
-          <span className="alias-value">{evento.entrada.alias}</span>
-        </div>
-
-        <p className="deadline">
-          Fecha límite para reservar:{" "}
-          <strong>{evento.entrada.fechaLimite}</strong>
-        </p>
-
-        <a className="wa-btn" href={whatsappLink} target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <path
-              fill="currentColor"
-              d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.06c-.24.68-1.42 1.31-1.95 1.36-.5.05-1.13.26-3.74-.78-3.14-1.24-5.15-4.45-5.31-4.66-.15-.2-1.26-1.68-1.26-3.2s.8-2.27 1.08-2.58c.28-.31.61-.39.81-.39.2 0 .41 0 .58.01.19.01.43-.07.68.52.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.29.77 1.27 1.65 2.06 1.14 1.02 2.1 1.33 2.39 1.48.29.15.46.13.63-.08.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.12.07.68-.17 1.36z"
-            />
-          </svg>
-          Confirmar y enviar comprobante
-        </a>
-        <p className="wa-note">WhatsApp: {evento.whatsapp.display}</p>
       </section>
 
       {/* ───────── FOOTER ───────── */}
