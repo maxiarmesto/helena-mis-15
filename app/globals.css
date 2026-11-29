@@ -848,6 +848,20 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   color: var(--ink-soft);
   max-width: 36ch;
   margin: 0 auto;
+  text-wrap: balance;
+}
+
+.dress-detail p + p {
+  margin-top: 12px;
+}
+
+.dress-detail .dress-rule {
+  margin-top: 18px;
+  font-family: var(--font-display), serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate);
 }
 
 /* Galería */

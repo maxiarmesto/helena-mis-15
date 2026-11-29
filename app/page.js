@@ -97,14 +97,10 @@ export default function Page() {
       {/* ───────── DRESS CODE ───────── */}
       <section className="section dress">
         <SectionTitle eyebrow="Dress code">{evento.dressCode.titulo}</SectionTitle>
-        <p className="dress-detail">{evento.dressCode.detalle}</p>
-        <div className="btn-row">
-          <a className="btn btn-solid" href={evento.dressCode.pinterestMujeres} target="_blank" rel="noopener noreferrer">
-            Ideas para ellas
-          </a>
-          <a className="btn btn-solid" href={evento.dressCode.pinterestVarones} target="_blank" rel="noopener noreferrer">
-            Ideas para ellos
-          </a>
+        <div className="dress-detail">
+          <p>{evento.dressCode.ellas}</p>
+          <p>{evento.dressCode.ellos}</p>
+          <p className="dress-rule">{evento.dressCode.restriccion}</p>
         </div>
       </section>
 

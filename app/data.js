@@ -24,13 +24,10 @@ export const evento = {
   // Dress code
   dressCode: {
     titulo: "Formal Sport",
-    detalle:
-      "Elegante pero cómodo. Te dejamos ideas para inspirarte (sin obligación de copiar nada).",
-    // Links de Pinterest de ejemplo
-    pinterestMujeres:
-      "https://ar.pinterest.com/search/pins/?q=formal%20sport%20mujer%20fiesta",
-    pinterestVarones:
-      "https://ar.pinterest.com/search/pins/?q=formal%20sport%20hombre%20fiesta",
+    // Cada línea se muestra por separado; la restricción va destacada
+    ellas: "Ellas: vestido o conjunto elegante.",
+    ellos: "Ellos: pantalón de vestir y camisa, saco opcional.",
+    restriccion: "No se permiten brillos ni colores pastel.",
   },
 
   // Entrada / Tarjeta

@@ -13,7 +13,7 @@ Abrí http://localhost:3000
 
 ## Editar los datos
 
-Todo lo editable está en **`app/data.js`**: fecha, salón, mapa, dress code (links de Pinterest), valor de la tarjeta, alias, fecha límite y WhatsApp.
+Todo lo editable está en **`app/data.js`**: fecha, salón, mapa, dress code (prendas y restricción), valor de la tarjeta, alias, fecha límite y WhatsApp.
 
 ## Cambiar las fotos
 
