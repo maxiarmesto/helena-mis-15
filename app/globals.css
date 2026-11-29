@@ -540,15 +540,51 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   text-align: center;
 }
 
-/* Bloques azules redondeados */
+/* Bloques azules con marco tipo cartucho (dibujado en Cartouche.js).
+   --arch y --notch los pone el componente según el ancho medido. */
 .block {
-  width: min(720px, calc(100% - 24px));
-  margin: 12px auto;
-  padding: clamp(48px, 10vw, 72px) clamp(22px, 6vw, 44px);
-  border-radius: clamp(36px, 10vw, 56px);
-  background: var(--slate);
+  position: relative;
+  isolation: isolate;
+  width: min(880px, calc(100% - 24px));
+  margin: clamp(56px, calc(48px + 4vw), 72px) auto;
+  padding:
+    calc(var(--arch, 40px) + var(--notch, 18px) + clamp(28px, 6vw, 44px))
+    calc(var(--notch, 18px) + clamp(18px, 5vw, 48px));
   color: var(--cream);
   text-align: center;
+}
+
+/* Mientras no se midió la caja (antes de hidratar) queda la caja redondeada */
+.block:not([data-framed="1"]) {
+  background: var(--slate);
+  border-radius: clamp(36px, 10vw, 56px);
+}
+
+:where(.block > :not(.block-frame)) {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.block-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.block-frame-fill {
+  fill: var(--slate);
+}
+
+.block-frame-line {
+  fill: none;
+  stroke: rgba(250, 247, 240, 0.75);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
 }
 
 .eyebrow {

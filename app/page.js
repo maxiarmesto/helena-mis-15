@@ -2,6 +2,7 @@
 import Countdown from "./Countdown";
 import Rsvp from "./Rsvp";
 import PhotoBg from "./PhotoBg";
+import Cartouche from "./Cartouche";
 import { Bow, Ribbon } from "./Ornaments";
 import { evento, mapsLink, mapsEmbed, galeria, fotos } from "./data";
 
@@ -49,13 +50,13 @@ export default function Page() {
       </section>
 
       {/* ───────── CUÁNDO ───────── */}
-      <section className="block">
+      <Cartouche>
         <SectionTitle eyebrow="Cuándo">El gran día</SectionTitle>
         <p className="info-big">{evento.fechaTexto}</p>
         <p className="info-line">
           De {evento.horaInicio} a {evento.horaFin} hs
         </p>
-      </section>
+      </Cartouche>
 
       {/* ───────── COUNTDOWN ───────── */}
       <section className="photo-section count-section">
@@ -67,7 +68,7 @@ export default function Page() {
       </section>
 
       {/* ───────── DÓNDE ───────── */}
-      <section className="block">
+      <Cartouche>
         <SectionTitle eyebrow="Dónde">Lugar de la fiesta</SectionTitle>
         <p className="info-big">{evento.salon.nombre}</p>
         <p className="info-line">{evento.salon.direccion}</p>
@@ -91,7 +92,7 @@ export default function Page() {
             Ver salón en Instagram
           </a>
         </div>
-      </section>
+      </Cartouche>
 
       {/* ───────── DRESS CODE ───────── */}
       <section className="section dress">
@@ -118,13 +119,13 @@ export default function Page() {
       </section>
 
       {/* ───────── CONFIRMACIÓN ───────── */}
-      <section className="block rsvp" id="confirmar">
+      <Cartouche className="rsvp" id="confirmar">
         <SectionTitle eyebrow="Confirmación">Confirmá tu asistencia</SectionTitle>
         <p className="rsvp-intro">
           Contanos si venís y dejanos la canción que no puede faltar en la pista.
         </p>
         <Rsvp />
-      </section>
+      </Cartouche>
 
       {/* ───────── FOOTER ───────── */}
       <footer className="photo-section footer">
