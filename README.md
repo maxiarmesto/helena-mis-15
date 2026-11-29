@@ -17,14 +17,17 @@ Todo lo editable está en **`app/data.js`**: fecha, salón, mapa, dress code (li
 
 ## Cambiar las fotos
 
-Las fotos viven en **`public/fotos/`**. Reemplazá los archivos manteniendo los nombres:
+Las fotos de Helena viven en **`public/fotos/`** (achicadas a 1400px para que la página cargue rápido):
 
-- `hero.webp` → foto grande de portada.
-- `foto-1.jpg` … `foto-6.jpg` → galería.
+- `helena-hero.jpg` → foto de la portada, dentro del arco.
+- `helena-retrato.jpg` → foto enmarcada junto a la cuenta regresiva.
+- `galeria-01.jpg` … `galeria-13.jpg` → galería.
 
-Si querés agregar o quitar fotos de la galería, editá el array `galeria` en `app/data.js`.
+Si querés agregar o quitar fotos de la galería, cambiá la cantidad en `galeria` dentro de `app/data.js`.
 
-> Las imágenes actuales son **placeholders** y deben reemplazarse por las reales.
+## Sobre de bienvenida
+
+Al entrar se ve un sobre cerrado (`app/Envelope.js`). Al tocarlo se abre, sale la tarjeta y aparece la invitación; ese mismo toque arranca la música. El fondo floral está en `public/deco/toile.jpg`.
 
 ## Subir a Vercel
 

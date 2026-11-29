@@ -1,26 +1,31 @@
-import { Great_Vibes, Cormorant_Garamond, Jost } from "next/font/google";
+import { Pinyon_Script, Forum, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { evento } from "./data";
 import MusicPlayer from "./MusicPlayer";
+import Envelope from "./Envelope";
 
-const script = Great_Vibes({
+// Caligráfica para el nombre
+const script = Pinyon_Script({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-script",
   display: "swap",
 });
 
-const serif = Cormorant_Garamond({
-  weight: ["400", "500", "600", "700"],
+// Serif alta y angosta para títulos en mayúsculas
+const display = Forum({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-display",
   display: "swap",
 });
 
-const sans = Jost({
-  weight: ["300", "400", "500"],
+// Serif clásica para el texto
+const serif = Cormorant_Garamond({
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -30,15 +35,16 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#6b6f43",
+  themeColor: "#46587a",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es">
-      <body className={`${script.variable} ${serif.variable} ${sans.variable}`}>
+    <html lang="es" className="env-locked">
+      <body className={`${script.variable} ${display.variable} ${serif.variable}`}>
+        <Envelope />
         {children}
         <MusicPlayer />
       </body>
