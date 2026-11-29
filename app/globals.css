@@ -635,21 +635,80 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   line-height: 0;
 }
 
-/* Countdown */
-.portrait {
-  width: min(76vw, 320px);
-  aspect-ratio: 4 / 5;
-  margin: 0 auto clamp(34px, 8vw, 48px);
+/* ───────── Secciones con foto de fondo (cuenta regresiva y pie) ───────── */
+.photo-section {
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  border-radius: 28px;
-  box-shadow: 0 28px 50px -30px rgba(43, 57, 86, 0.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  margin: 12px 0 0;
+  padding: clamp(52px, 10vw, 88px) clamp(22px, 6vw, 40px);
+  background: var(--navy);
+  color: var(--cream);
+  text-align: center;
 }
 
-.portrait img {
+.photo-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+/* La foto sobra un 12% arriba y abajo para que el parallax nunca deje bordes vacíos
+   (mismo valor que RANGO en PhotoBg.js). */
+.photo-bg img {
+  position: absolute;
+  left: 0;
+  top: -12%;
   width: 100%;
-  height: 100%;
+  max-width: none;
+  height: 124%;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: var(--foco, 50% 50%);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  will-change: transform;
+}
+
+.photo-bg.is-loaded img {
+  opacity: 1;
+}
+
+/* iOS / movimiento reducido: foto quieta, recortada a la sección */
+.photo-bg.is-static img {
+  top: 0;
+  height: 100%;
+  transform: none !important;
+  will-change: auto;
+}
+
+/* Capa pizarra: liviana arriba (cara de Helena), densa donde va el texto */
+.photo-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(43, 57, 86, 0.3) 0%,
+    rgba(43, 57, 86, 0.45) 35%,
+    rgba(43, 57, 86, 0.8) 68%,
+    rgba(43, 57, 86, 0.88) 100%
+  );
+}
+
+.photo-content {
+  position: relative;
+  width: min(720px, 100%);
+  margin: 0 auto;
+  text-shadow: 0 1px 12px rgba(20, 28, 46, 0.55);
+}
+
+/* Countdown */
+.count-section {
+  min-height: clamp(480px, 80svh, 760px);
 }
 
 .count-title {
@@ -658,7 +717,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   font-size: clamp(1.35rem, 6vw, 1.8rem);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--slate);
+  color: var(--cream);
   margin-bottom: 22px;
 }
 
@@ -675,21 +734,22 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
 }
 
 .count-box + .count-box {
-  border-left: 1px solid var(--slate-300);
+  border-left: 1px solid rgba(250, 247, 240, 0.45);
 }
 
 .count-num {
   font-weight: 300;
   font-size: clamp(2.1rem, 9vw, 2.9rem);
   line-height: 1;
-  color: var(--slate);
+  color: var(--cream);
   font-variant-numeric: lining-nums tabular-nums;
 }
 
 .count-label {
   font-style: italic;
   font-size: 0.9rem;
-  color: var(--ink-soft);
+  color: var(--cream);
+  opacity: 0.92;
   margin-top: 6px;
 }
 
@@ -957,12 +1017,8 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
 
 /* Footer */
 .footer {
-  margin-top: 12px;
+  min-height: clamp(420px, 70svh, 640px);
   padding: clamp(52px, 10vw, 72px) 22px clamp(84px, 14vw, 96px);
-  border-radius: clamp(36px, 10vw, 56px) clamp(36px, 10vw, 56px) 0 0;
-  background: var(--slate);
-  color: var(--cream);
-  text-align: center;
 }
 
 .footer-name {
@@ -1067,4 +1123,10 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   html.is-open .arch-inner > * { animation: none; opacity: 1; }
   .gallery img:hover { transform: none; }
   .rsvp-extra { animation: none; }
+  .photo-bg img {
+    top: 0;
+    height: 100%;
+    transform: none !important;
+    transition: none;
+  }
 }

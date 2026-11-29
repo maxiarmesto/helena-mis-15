@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Countdown from "./Countdown";
 import Rsvp from "./Rsvp";
+import PhotoBg from "./PhotoBg";
 import { Bow, Ribbon } from "./Ornaments";
 import { evento, mapsLink, mapsEmbed, galeria, fotos } from "./data";
 
@@ -57,12 +58,12 @@ export default function Page() {
       </section>
 
       {/* ───────── COUNTDOWN ───────── */}
-      <section className="section count-section">
-        <div className="portrait">
-          <img src={fotos.retrato.src} alt={fotos.retrato.alt} loading="lazy" />
+      <section className="photo-section count-section">
+        <PhotoBg foto={fotos.fondoCuenta} />
+        <div className="photo-content">
+          <h2 className="count-title">Falta cada vez menos</h2>
+          <Countdown fechaISO={evento.fechaISO} />
         </div>
-        <h2 className="count-title">Falta cada vez menos</h2>
-        <Countdown fechaISO={evento.fechaISO} />
       </section>
 
       {/* ───────── DÓNDE ───────── */}
@@ -126,11 +127,14 @@ export default function Page() {
       </section>
 
       {/* ───────── FOOTER ───────── */}
-      <footer className="footer">
-        <Bow className="bow bow-footer" />
-        <p className="footer-name">{evento.nombre}</p>
-        <p className="footer-date">{evento.fechaTexto}</p>
-        <p className="footer-tag">¡Te espero!</p>
+      <footer className="photo-section footer">
+        <PhotoBg foto={fotos.fondoPie} />
+        <div className="photo-content">
+          <Bow className="bow bow-footer" />
+          <p className="footer-name">{evento.nombre}</p>
+          <p className="footer-date">{evento.fechaTexto}</p>
+          <p className="footer-tag">¡Te espero!</p>
+        </div>
       </footer>
     </main>
   );

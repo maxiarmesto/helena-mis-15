@@ -79,7 +79,20 @@ export const mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(
 // Fotos de Helena (en /public/fotos)
 export const fotos = {
   hero: { src: "/fotos/helena-hero.jpg", alt: "Helena al atardecer" },
-  retrato: { src: "/fotos/helena-retrato.jpg", alt: "Helena sonriendo en el balcón" },
+
+  // Fotos de fondo (a sangre, con parallax suave). Cambiá "src" por cualquier
+  // foto de /public/fotos. "foco" es el punto que siempre queda a la vista
+  // (horizontal vertical, en %): ubicalo sobre la cara de Helena.
+  fondoCuenta: {
+    src: "/fotos/helena-retrato.jpg",
+    alt: "Helena sonriendo en el balcón",
+    foco: "52% 22%",
+  },
+  fondoPie: {
+    src: "/fotos/galeria-07.jpg",
+    alt: "Helena sentada en el jardín",
+    foco: "58% 28%",
+  },
 };
 
 // Galería
