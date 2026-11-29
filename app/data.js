@@ -56,7 +56,8 @@ export const rsvp = {
   // respuesta en tu planilla (ver "Confirmaciones" en el README).
   // Ejemplo: "https://script.google.com/macros/s/XXXXXXXX/exec"
   // Si queda vacía, el botón "Enviar" abre WhatsApp con las respuestas.
-  scriptUrl: "",
+  scriptUrl:
+    "https://script.google.com/macros/s/AKfycbwsbmE0Ixe75arywE3VxgV9oEogdr9kI27I3ATXyf5zsUt5IkK7pzjy3qpPNwtnpEyo/exec",
 };
 
 // Link de WhatsApp con mensaje prearmado

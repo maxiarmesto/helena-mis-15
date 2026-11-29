@@ -33,6 +33,8 @@ Al entrar se ve un sobre cerrado (`app/Envelope.js`). Al tocarlo se abre, sale l
 
 La sección **"Confirmá tu asistencia"** (`app/Rsvp.js`) pide nombre, si viene o no y, si viene, cantidad de personas, restricciones alimentarias y una canción para la fiesta. Cada respuesta se guarda como una fila en una planilla de Google tuya.
 
+> **Estado actual:** ya está configurado. `rsvp.scriptUrl` en `app/data.js` apunta a la aplicación web de la planilla de Helena, así que el botón **Enviar** guarda cada respuesta ahí. Los pasos de abajo sirven si alguna vez hay que rehacerlo con otra planilla.
+
 Configuración (una sola vez, ~5 minutos):
 
 1. Creá una planilla nueva en [sheets.google.com](https://sheets.google.com) (por ejemplo "Confirmaciones Helena 15").
