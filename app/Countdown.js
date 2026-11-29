@@ -25,10 +25,10 @@ export default function Countdown({ fechaISO }) {
 
   // Evita parpadeo de hidratación: no renderiza números hasta montar en el cliente
   const items = [
-    { label: "Días", value: t?.dias },
-    { label: "Horas", value: t?.horas },
-    { label: "Minutos", value: t?.min },
-    { label: "Segundos", value: t?.seg },
+    { label: "días", value: t?.dias },
+    { label: "horas", value: t?.horas },
+    { label: "minutos", value: t?.min },
+    { label: "segundos", value: t?.seg },
   ];
 
   return (

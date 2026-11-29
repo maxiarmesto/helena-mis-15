@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { OPEN_EVENT } from "./Envelope";
 
 /**
  * Reproductor flotante.
  * El archivo de audio debe estar en /public/music/fifteen.mp3
  * (los navegadores bloquean el autoplay con sonido hasta que el usuario
- *  interactúa, así que arranca solo en el primer toque/click/scroll).
+ *  interactúa, así que arranca al tocar el sobre de bienvenida).
  */
 export default function MusicPlayer({ src = "/music/fifteen.mp3" }) {
   const audioRef = useRef(null);
@@ -24,21 +25,13 @@ export default function MusicPlayer({ src = "/music/fifteen.mp3" }) {
         .catch(() => {});
     };
 
-    // Intento de autoplay (los navegadores lo bloquean hasta que hay interacción)
-    start();
-
-    // Plan B: arranca en el primer gesto del usuario (toque, click, scroll, tecla)
-    const events = ["pointerdown", "touchstart", "keydown", "scroll", "wheel"];
-    const onFirstInteraction = () => {
+    // La música arranca cuando se abre el sobre (ese toque es el gesto
+    // que el navegador necesita para permitir el audio).
+    const onOpen = () => {
       if (audio.paused) start();
-      cleanup();
     };
-    const cleanup = () => {
-      events.forEach((e) => window.removeEventListener(e, onFirstInteraction));
-    };
-    events.forEach((e) =>
-      window.addEventListener(e, onFirstInteraction, { passive: true })
-    );
+    window.addEventListener(OPEN_EVENT, onOpen);
+    const cleanup = () => window.removeEventListener(OPEN_EVENT, onOpen);
 
     const onPlay = () => setPlaying(true);
     const onPause = () => setPlaying(false);

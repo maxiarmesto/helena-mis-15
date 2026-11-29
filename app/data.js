@@ -50,6 +50,15 @@ export const evento = {
   },
 };
 
+// Confirmación de asistencia ("Confirmá tu asistencia")
+export const rsvp = {
+  // Dirección de la aplicación web de Google Apps Script que guarda cada
+  // respuesta en tu planilla (ver "Confirmaciones" en el README).
+  // Ejemplo: "https://script.google.com/macros/s/XXXXXXXX/exec"
+  // Si queda vacía, el botón "Enviar" abre WhatsApp con las respuestas.
+  scriptUrl: "",
+};
+
 // Link de WhatsApp con mensaje prearmado
 export const whatsappLink = `https://wa.me/${
   evento.whatsapp.numero
@@ -67,12 +76,14 @@ export const mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(
   evento.salon.mapsQuery
 )}&output=embed`;
 
-// Galería de fotos (placeholders en /public/fotos)
-export const galeria = [
-  { src: "/fotos/foto-1.jpg", alt: "Helena — foto 1" },
-  { src: "/fotos/foto-2.jpg", alt: "Helena — foto 2" },
-  { src: "/fotos/foto-3.jpg", alt: "Helena — foto 3" },
-  { src: "/fotos/foto-4.jpg", alt: "Helena — foto 4" },
-  { src: "/fotos/foto-5.jpg", alt: "Helena — foto 5" },
-  { src: "/fotos/foto-6.jpg", alt: "Helena — foto 6" },
-];
+// Fotos de Helena (en /public/fotos)
+export const fotos = {
+  hero: { src: "/fotos/helena-hero.jpg", alt: "Helena al atardecer" },
+  retrato: { src: "/fotos/helena-retrato.jpg", alt: "Helena sonriendo en el balcón" },
+};
+
+// Galería
+export const galeria = Array.from({ length: 13 }, (_, i) => {
+  const n = String(i + 1).padStart(2, "0");
+  return { src: `/fotos/galeria-${n}.jpg`, alt: `Helena — foto ${i + 1}` };
+});
