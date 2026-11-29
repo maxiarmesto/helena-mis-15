@@ -1,15 +1,22 @@
 :root {
-  /* Paleta azul pizarra · crema · azul toile */
-  --slate: #46587a;
-  --slate-700: #36456a;
-  --slate-300: #8e9cb8;
-  --navy: #2b3956;
-  --toile: #3d5a9e;
-  --cream: #faf7f0;
-  --cream-200: #f2ede1;
-  --cream-300: #e8e0cf;
-  --ink: #2f3c58;
-  --ink-soft: #5d6a85;
+  /* Paleta beige: crema y arena de fondo, moca para el rol oscuro */
+  --mocha: #6b4f3d;
+  --mocha-700: #56402f;
+  --mocha-300: #a88c72;
+  --camel-600: #84674d;
+  --espresso: #3e2b20;
+  --toile: #8a6a4f;
+  --cream: #faf6ee;
+  --cream-200: #f1e8da;
+  --cream-300: #e4d6c1;
+  --ink: #3d2b20;
+  --ink-soft: #6b5444;
+
+  /* Alias de compatibilidad con los nombres de la paleta azul anterior */
+  --slate: var(--mocha);
+  --slate-700: var(--mocha-700);
+  --slate-300: var(--mocha-300);
+  --navy: var(--espresso);
 }
 
 * {
@@ -86,7 +93,7 @@ img {
   position: relative;
   font-family: var(--font-display), serif;
   text-transform: uppercase;
-  color: var(--slate);
+  color: var(--mocha);
   text-align: center;
   transition: opacity 0.4s ease;
 }
@@ -117,7 +124,7 @@ img {
   background: none;
   cursor: pointer;
   perspective: 900px;
-  filter: drop-shadow(0 26px 34px rgba(43, 57, 86, 0.35));
+  filter: drop-shadow(0 26px 34px rgba(62, 43, 32, 0.35));
   animation: float 4s ease-in-out infinite;
   -webkit-tap-highlight-color: transparent;
 }
@@ -127,7 +134,7 @@ img {
 }
 
 .env:focus-visible {
-  outline: 2px solid var(--slate);
+  outline: 2px solid var(--mocha);
   outline-offset: 10px;
   border-radius: 8px;
 }
@@ -150,7 +157,7 @@ img {
   inset: 0;
   z-index: 1;
   border-radius: 6px;
-  background: var(--slate-700);
+  background: var(--mocha-700);
 }
 
 .env-card {
@@ -165,7 +172,7 @@ img {
   padding-top: 7%;
   border-radius: 4px;
   background: var(--cream);
-  box-shadow: inset 0 0 0 6px var(--cream), inset 0 0 0 7px var(--slate-300);
+  box-shadow: inset 0 0 0 6px var(--cream), inset 0 0 0 7px var(--mocha-300);
   transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) 0.72s;
 }
 
@@ -173,7 +180,7 @@ img {
   font-family: var(--font-script), cursive;
   font-size: clamp(2.2rem, 10vw, 3rem);
   line-height: 1.1;
-  color: var(--slate);
+  color: var(--mocha);
 }
 
 .env-card-sub {
@@ -181,14 +188,14 @@ img {
   font-size: 0.8rem;
   letter-spacing: 0.4em;
   text-transform: uppercase;
-  color: var(--slate);
+  color: var(--mocha);
 }
 
 .env-pocket {
   inset: 0;
   z-index: 3;
   border-radius: 6px;
-  background: linear-gradient(160deg, #4d6085, var(--slate) 55%, #3f5173);
+  background: linear-gradient(160deg, #7d6150, var(--mocha) 55%, #5a4233);
   clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
 }
 
@@ -199,7 +206,7 @@ img {
   right: 0;
   height: 62%;
   border-radius: 6px 6px 0 0;
-  background: linear-gradient(180deg, #55698f, #4a5d82);
+  background: linear-gradient(180deg, #7a5e4b, #6e5341);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top center;
 }
@@ -209,7 +216,7 @@ img {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(15, 22, 38, 0.2), rgba(15, 22, 38, 0.7));
+  background: linear-gradient(180deg, rgba(36, 25, 18, 0.2), rgba(36, 25, 18, 0.7));
   opacity: 0;
 }
 
@@ -220,7 +227,7 @@ img {
   width: clamp(54px, 15vw, 68px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  filter: drop-shadow(0 5px 6px rgba(20, 28, 45, 0.45));
+  filter: drop-shadow(0 5px 6px rgba(42, 29, 21, 0.45));
 }
 
 .env-seal-half {
@@ -232,7 +239,7 @@ img {
   background: radial-gradient(circle at 35% 30%, #fffdf7, var(--cream-200) 60%, var(--cream-300));
   box-shadow:
     inset 0 0 0 4px var(--cream-200),
-    inset 0 0 0 5px rgba(70, 88, 122, 0.45);
+    inset 0 0 0 5px rgba(107, 79, 61, 0.45);
 }
 
 /* La grieta del lacre: dos mitades con un corte quebrado */
@@ -248,7 +255,7 @@ img {
   font-family: var(--font-script), cursive;
   font-size: clamp(1.8rem, 6vw, 2.2rem);
   line-height: 1;
-  color: var(--slate);
+  color: var(--mocha);
   transform: translateY(2px);
 }
 
@@ -334,16 +341,16 @@ img {
 .env-morph-ring {
   position: absolute;
   inset: 0;
-  border: 2px solid var(--slate);
+  border: 2px solid var(--mocha);
   border-radius: inherit;
-  box-shadow: 0 30px 60px -32px rgba(43, 57, 86, 0.55);
+  box-shadow: 0 30px 60px -32px rgba(62, 43, 32, 0.55);
   opacity: 0;
 }
 
 .env-morph-inner {
   position: absolute;
   inset: 7px;
-  border: 1px solid var(--slate);
+  border: 1px solid var(--mocha);
   border-radius: inherit;
 }
 
@@ -360,7 +367,7 @@ img {
   padding-top: calc(var(--card-w) * 0.08);
   border-radius: 4px;
   background: var(--cream);
-  box-shadow: inset 0 0 0 6px var(--cream), inset 0 0 0 7px var(--slate-300);
+  box-shadow: inset 0 0 0 6px var(--cream), inset 0 0 0 7px var(--mocha-300);
   transform-origin: 0 0;
   transform: scale(var(--inv-x), var(--inv-y));
 }
@@ -408,10 +415,10 @@ img {
 .arch {
   width: min(88vw, 420px);
   padding: 7px;
-  border: 2px solid var(--slate);
+  border: 2px solid var(--mocha);
   border-radius: 999px;
   background: var(--cream);
-  box-shadow: 0 30px 60px -32px rgba(43, 57, 86, 0.55);
+  box-shadow: 0 30px 60px -32px rgba(62, 43, 32, 0.55);
 }
 
 /* El contenido del arco entra recién cuando la tarjeta ya es el arco */
@@ -436,7 +443,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   align-items: center;
   text-align: center;
   padding: clamp(46px, 13vw, 62px) clamp(20px, 6vw, 30px) clamp(48px, 13vw, 64px);
-  border: 1px solid var(--slate);
+  border: 1px solid var(--mocha);
   border-radius: 999px;
 }
 
@@ -445,7 +452,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   font-size: 0.74rem;
   letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: var(--slate);
+  color: var(--mocha);
 }
 
 .arch-photo {
@@ -454,7 +461,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   margin: 6px 0 14px;
   overflow: hidden;
   border-radius: 999px 999px 18px 18px;
-  border: 1px solid var(--slate-300);
+  border: 1px solid var(--mocha-300);
 }
 
 .arch-photo img {
@@ -469,7 +476,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   font-weight: 400;
   font-size: clamp(3.6rem, 17vw, 4.8rem);
   line-height: 1.05;
-  color: var(--slate);
+  color: var(--mocha);
 }
 
 .hero-sub {
@@ -477,7 +484,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   font-size: clamp(1.5rem, 7vw, 2rem);
   letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: var(--slate);
+  color: var(--mocha);
   margin: 2px 0 14px 0.34em;
 }
 
@@ -493,7 +500,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   height: 6px;
   margin-top: 18px;
   border-radius: 50%;
-  background: var(--slate);
+  background: var(--mocha);
 }
 
 @keyframes arch-in {
@@ -504,7 +511,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
 /* ═════════════════ ORNAMENTOS ═════════════════ */
 .bow {
   display: block;
-  color: var(--slate);
+  color: var(--mocha);
   height: auto;
 }
 
@@ -529,7 +536,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   width: min(100%, 340px);
   height: auto;
   margin: 0 auto;
-  color: var(--slate);
+  color: var(--mocha);
 }
 
 /* ═════════════════ SECCIONES ═════════════════ */
@@ -540,7 +547,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   text-align: center;
 }
 
-/* Bloques azules con marco tipo cartucho (dibujado en Cartouche.js).
+/* Bloques moca con marco tipo cartucho (dibujado en Cartouche.js).
    --arch y --notch los pone el componente según el ancho medido. */
 .block {
   position: relative;
@@ -556,7 +563,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
 
 /* Mientras no se midió la caja (antes de hidratar) queda la caja redondeada */
 .block:not([data-framed="1"]) {
-  background: var(--slate);
+  background: var(--mocha);
   border-radius: clamp(36px, 10vw, 56px);
 }
 
@@ -577,12 +584,12 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
 }
 
 .block-frame-fill {
-  fill: var(--slate);
+  fill: var(--mocha);
 }
 
 .block-frame-line {
   fill: none;
-  stroke: rgba(250, 247, 240, 0.75);
+  stroke: rgba(250, 246, 238, 0.75);
   stroke-width: 1.25;
   vector-effect: non-scaling-stroke;
 }
@@ -592,7 +599,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   font-size: 0.74rem;
   letter-spacing: 0.38em;
   text-transform: uppercase;
-  color: var(--slate-300);
+  color: var(--camel-600);
 }
 
 .sec-head {
@@ -609,12 +616,12 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   line-height: 1.1;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--slate);
+  color: var(--mocha);
   margin-top: 8px;
 }
 
 .block .eyebrow {
-  color: rgba(250, 247, 240, 0.7);
+  color: rgba(250, 246, 238, 0.7);
 }
 
 .block .sec-title,
@@ -629,7 +636,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   font-size: clamp(1.7rem, 7vw, 2.2rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--slate);
+  color: var(--mocha);
   margin: 22px 0 14px;
 }
 
@@ -644,7 +651,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
 .intro-sign {
   font-family: var(--font-script), cursive;
   font-size: clamp(1.9rem, 7vw, 2.4rem);
-  color: var(--slate);
+  color: var(--mocha);
   margin-bottom: 18px;
 }
 
@@ -667,7 +674,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   margin-top: 26px;
   border-radius: 22px;
   overflow: hidden;
-  border: 1px solid rgba(250, 247, 240, 0.4);
+  border: 1px solid rgba(250, 246, 238, 0.4);
   line-height: 0;
 }
 
@@ -682,7 +689,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   width: 100%;
   margin: 12px 0 0;
   padding: clamp(52px, 10vw, 88px) clamp(22px, 6vw, 40px);
-  background: var(--navy);
+  background: var(--espresso);
   color: var(--cream);
   text-align: center;
 }
@@ -722,16 +729,16 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   will-change: auto;
 }
 
-/* Capa pizarra: liviana arriba (cara de Helena), densa donde va el texto */
+/* Capa moca: liviana arriba (cara de Helena), densa donde va el texto */
 .photo-veil {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(43, 57, 86, 0.3) 0%,
-    rgba(43, 57, 86, 0.45) 35%,
-    rgba(43, 57, 86, 0.8) 68%,
-    rgba(43, 57, 86, 0.88) 100%
+    rgba(62, 43, 32, 0.3) 0%,
+    rgba(62, 43, 32, 0.45) 35%,
+    rgba(62, 43, 32, 0.8) 68%,
+    rgba(62, 43, 32, 0.88) 100%
   );
 }
 
@@ -739,7 +746,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   position: relative;
   width: min(720px, 100%);
   margin: 0 auto;
-  text-shadow: 0 1px 12px rgba(20, 28, 46, 0.55);
+  text-shadow: 0 1px 12px rgba(42, 29, 21, 0.55);
 }
 
 /* Countdown */
@@ -770,7 +777,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
 }
 
 .count-box + .count-box {
-  border-left: 1px solid rgba(250, 247, 240, 0.45);
+  border-left: 1px solid rgba(250, 246, 238, 0.45);
 }
 
 .count-num {
@@ -817,21 +824,21 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
 }
 
 .btn-solid {
-  background: var(--slate);
+  background: var(--mocha);
   color: var(--cream);
 }
 
 .btn-solid:hover {
-  background: var(--slate-700);
+  background: var(--mocha-700);
 }
 
 .btn-light {
   color: var(--cream);
-  border: 1px solid rgba(250, 247, 240, 0.85);
+  border: 1px solid rgba(250, 246, 238, 0.85);
 }
 
 .btn-light:hover {
-  background: rgba(250, 247, 240, 0.12);
+  background: rgba(250, 246, 238, 0.12);
 }
 
 /* Dress code */
@@ -894,7 +901,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   background: var(--cream);
   color: var(--ink);
   text-align: left;
-  box-shadow: inset 0 0 0 6px var(--cream), inset 0 0 0 7px var(--slate-300);
+  box-shadow: inset 0 0 0 6px var(--cream), inset 0 0 0 7px var(--mocha-300);
 }
 
 .rsvp-field {
@@ -910,7 +917,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   font-size: 0.78rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--slate);
+  color: var(--mocha);
 }
 
 .rsvp-opt {
@@ -924,7 +931,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
 .rsvp-field input {
   width: 100%;
   padding: 11px 16px;
-  border: 1px solid var(--slate-300);
+  border: 1px solid var(--mocha-300);
   border-radius: 14px;
   background: #fff;
   font-family: var(--font-serif), Georgia, serif;
@@ -934,18 +941,18 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
 }
 
 .rsvp-field input::placeholder {
-  color: #a3acbf;
+  color: #b5a08b;
   font-style: italic;
 }
 
 .rsvp-field input:focus {
   outline: none;
-  border-color: var(--slate);
-  box-shadow: 0 0 0 3px rgba(70, 88, 122, 0.18);
+  border-color: var(--mocha);
+  box-shadow: 0 0 0 3px rgba(107, 79, 61, 0.18);
 }
 
 .rsvp-field input[aria-invalid="true"] {
-  border-color: #a5485a;
+  border-color: #a3383a;
 }
 
 .rsvp-choice {
@@ -956,10 +963,10 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
 
 .rsvp-choice button {
   padding: 12px 10px;
-  border: 1px solid var(--slate);
+  border: 1px solid var(--mocha);
   border-radius: 999px;
   background: transparent;
-  color: var(--slate);
+  color: var(--mocha);
   font-family: var(--font-display), serif;
   font-size: 0.84rem;
   letter-spacing: 0.14em;
@@ -970,17 +977,17 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
 }
 
 .rsvp-choice button:hover {
-  background: rgba(70, 88, 122, 0.08);
+  background: rgba(107, 79, 61, 0.08);
 }
 
 .rsvp-choice button.is-on {
-  background: var(--slate);
+  background: var(--mocha);
   color: var(--cream);
 }
 
 .rsvp-choice button:focus-visible,
 .rsvp-submit:focus-visible {
-  outline: 2px solid var(--slate);
+  outline: 2px solid var(--mocha);
   outline-offset: 3px;
 }
 
@@ -997,7 +1004,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   margin-top: 6px;
   font-size: 0.95rem;
   font-style: italic;
-  color: #a5485a;
+  color: #a3383a;
 }
 
 .rsvp-error-send {
@@ -1019,7 +1026,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
 .rsvp-card .rsvp-bow {
   width: 46px;
   margin: 18px auto 0;
-  color: var(--slate-300);
+  color: var(--mocha-300);
 }
 
 .rsvp-done {
@@ -1032,7 +1039,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   font-family: var(--font-script), cursive;
   font-size: clamp(2.8rem, 12vw, 3.4rem);
   line-height: 1.1;
-  color: var(--slate);
+  color: var(--mocha);
 }
 
 .rsvp-done-title {
@@ -1040,7 +1047,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   font-size: 0.95rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--slate);
+  color: var(--mocha);
   margin-top: 6px;
 }
 
@@ -1094,18 +1101,18 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   height: 52px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(250, 247, 240, 0.55);
+  border: 1px solid rgba(250, 246, 238, 0.55);
   border-radius: 50%;
-  background: var(--slate);
+  background: var(--mocha);
   color: var(--cream);
   cursor: pointer;
-  box-shadow: 0 10px 24px -10px rgba(43, 57, 86, 0.75);
+  box-shadow: 0 10px 24px -10px rgba(62, 43, 32, 0.75);
   transition: background 0.2s, transform 0.12s;
   -webkit-tap-highlight-color: transparent;
 }
 
 .music-btn:hover {
-  background: var(--slate-700);
+  background: var(--mocha-700);
 }
 
 .music-btn:active {
@@ -1121,7 +1128,7 @@ html.is-open .arch-inner > :nth-child(7) { animation-delay: 360ms; }
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1px solid var(--slate-300);
+  border: 1px solid var(--mocha-300);
   animation: ring 2s ease-out infinite;
 }
 
