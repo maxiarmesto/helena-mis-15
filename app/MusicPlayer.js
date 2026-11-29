@@ -4,44 +4,78 @@ import { useEffect, useRef, useState } from "react";
 import { OPEN_EVENT } from "./Envelope";
 
 /**
- * Reproductor flotante.
- * El archivo de audio debe estar en /public/music/fifteen.mp3
+ * Reproductor flotante con "Long Live" (Taylor Swift).
+ * El archivo de audio debe estar en /public/music/long-live.mp3
  * (los navegadores bloquean el autoplay con sonido hasta que el usuario
  *  interactúa, así que arranca al tocar el sobre de bienvenida).
+ * Si el archivo falta o no carga, el botón queda en pausa y nada se rompe.
  */
-export default function MusicPlayer({ src = "/music/fifteen.mp3" }) {
+const VOLUME = 0.55;
+const FADE_MS = 1500;
+
+export default function MusicPlayer({ src = "/music/long-live.mp3" }) {
   const audioRef = useRef(null);
+  const fadeRef = useRef(0);
   const [playing, setPlaying] = useState(false);
+
+  const stopFade = () => {
+    cancelAnimationFrame(fadeRef.current);
+    fadeRef.current = 0;
+  };
 
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
-    audio.volume = 0.55;
+    audio.volume = VOLUME;
 
-    const start = () => {
-      audio
-        .play()
-        .then(() => setPlaying(true))
-        .catch(() => {});
+    // Sube el volumen de 0 a VOLUME en FADE_MS.
+    // (En iPhone/iPad el volumen es de sólo lectura: ahí suena directo.)
+    const fadeIn = () => {
+      stopFade();
+      const t0 = performance.now();
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / FADE_MS);
+        audio.volume = VOLUME * k * k;
+        fadeRef.current = k < 1 ? requestAnimationFrame(step) : 0;
+      };
+      fadeRef.current = requestAnimationFrame(step);
     };
 
     // La música arranca cuando se abre el sobre (ese toque es el gesto
     // que el navegador necesita para permitir el audio).
     const onOpen = () => {
-      if (audio.paused) start();
+      if (!audio.paused) return;
+      audio.volume = 0;
+      audio
+        .play()
+        .then(fadeIn)
+        .catch(() => {
+          audio.volume = VOLUME;
+          setPlaying(false);
+        });
     };
     window.addEventListener(OPEN_EVENT, onOpen);
-    const cleanup = () => window.removeEventListener(OPEN_EVENT, onOpen);
 
-    const onPlay = () => setPlaying(true);
-    const onPause = () => setPlaying(false);
-    audio.addEventListener("play", onPlay);
+    const onPlaying = () => setPlaying(true);
+    const onPause = () => {
+      stopFade();
+      audio.volume = VOLUME;
+      setPlaying(false);
+    };
+    const onError = () => {
+      stopFade();
+      setPlaying(false);
+    };
+    audio.addEventListener("playing", onPlaying);
     audio.addEventListener("pause", onPause);
+    audio.addEventListener("error", onError);
 
     return () => {
-      cleanup();
-      audio.removeEventListener("play", onPlay);
+      stopFade();
+      window.removeEventListener(OPEN_EVENT, onOpen);
+      audio.removeEventListener("playing", onPlaying);
       audio.removeEventListener("pause", onPause);
+      audio.removeEventListener("error", onError);
     };
   }, []);
 
@@ -49,7 +83,9 @@ export default function MusicPlayer({ src = "/music/fifteen.mp3" }) {
     const audio = audioRef.current;
     if (!audio) return;
     if (audio.paused) {
-      audio.play().catch(() => {});
+      stopFade();
+      audio.volume = VOLUME;
+      audio.play().catch(() => setPlaying(false));
     } else {
       audio.pause();
     }
