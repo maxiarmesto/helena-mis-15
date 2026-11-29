@@ -21,7 +21,7 @@ Las fotos de Helena viven en **`public/fotos/`** (achicadas a 1400px para que la
 
 - `helena-hero.jpg` → foto de la portada, dentro del arco.
 - `helena-retrato.jpg` → foto enmarcada junto a la cuenta regresiva.
-- `galeria-01.jpg` … `galeria-13.jpg` → galería.
+- `galeria-01.jpg` … `galeria-10.jpg` → galería.
 
 Si querés agregar o quitar fotos de la galería, cambiá la cantidad en `galeria` dentro de `app/data.js`.
 
