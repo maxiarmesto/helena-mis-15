@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Countdown from "./Countdown";
+import Rsvp from "./Rsvp";
 import { Bow, Ribbon } from "./Ornaments";
 import { evento, mapsLink, mapsEmbed, galeria, fotos } from "./data";
 
@@ -113,6 +114,15 @@ export default function Page() {
             <img key={f.src} src={f.src} alt={f.alt} loading="lazy" />
           ))}
         </div>
+      </section>
+
+      {/* ───────── CONFIRMACIÓN ───────── */}
+      <section className="block rsvp" id="confirmar">
+        <SectionTitle eyebrow="Confirmación">Confirmá tu asistencia</SectionTitle>
+        <p className="rsvp-intro">
+          Contanos si venís y dejanos la canción que no puede faltar en la pista.
+        </p>
+        <Rsvp />
       </section>
 
       {/* ───────── FOOTER ───────── */}

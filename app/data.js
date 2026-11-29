@@ -50,6 +50,15 @@ export const evento = {
   },
 };
 
+// Confirmación de asistencia ("Confirmá tu asistencia")
+export const rsvp = {
+  // Dirección de la aplicación web de Google Apps Script que guarda cada
+  // respuesta en tu planilla (ver "Confirmaciones" en el README).
+  // Ejemplo: "https://script.google.com/macros/s/XXXXXXXX/exec"
+  // Si queda vacía, el botón "Enviar" abre WhatsApp con las respuestas.
+  scriptUrl: "",
+};
+
 // Link de WhatsApp con mensaje prearmado
 export const whatsappLink = `https://wa.me/${
   evento.whatsapp.numero
